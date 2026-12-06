@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shradha Bakers | Eggless Cakes in Bhubaneswar</title>
+    <!-- Google Fonts: Fraunces for headings, Poppins for body text -->
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,600;0,700;1,600&family=Poppins:wght@400;500;600&display=swap">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Announcement bar: the text changes every few seconds (script.js) -->
+    <div class="announce-bar">
+        <p id="announce-text">100% eggless, always</p>
+    </div>
+
+    <!-- Sticky navbar -->
+    <header class="navbar">
+        <div class="nav-inner">
+            <a href="index.html" class="brand">
+                <img src="images/wordmark.jpg" alt="Shradha Bakers home" width="170" height="45">
+            </a>
+            <button type="button" class="menu-toggle" id="menu-toggle">Menu</button>
+            <nav class="main-nav" id="main-nav">
+                <ul>
+                    <li><a href="index.html" class="active">Home</a></li>
+                    <li><a href="menu.html">Menu</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+                <a href="contact.html" class="btn btn-small">Order a Cake</a>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+
+        <!-- Hero section (Z pattern: text left, picture right) -->
+        <section class="hero">
+            <div class="container hero-grid">
+                <div class="hero-text">
+                    <p class="eyebrow">Happily homemade since 2020</p>
+                    <h1>Eggless cakes, baked with <em>love</em> in Bhubaneswar</h1>
+                    <p class="hero-line">Custom celebration cakes, cheesecakes and tarts from our kitchen in Kalinga Nagar. Order 48 hours ahead for custom cakes.</p>
+                    <div class="button-row">
+                        <a href="contact.html" class="btn">Order a Custom Cake</a>
+                        <a href="tel:+916370351362" class="btn btn-outline">Call Us</a>
+                    </div>
+                    <ul class="trust-list">
+                        <li>100% eggless</li>
+                        <li>FSSAI registered</li>
+                        <li>Rated 4.8 on Swiggy</li>
+                    </ul>
+                </div>
+                <div class="hero-picture">
+                    <div class="arch-frame">
+                        <!-- Stock photo for now. [TO REPLACE] with a real cake photo from Shradha Bakers -->
+                        <img src="images/hero-cake.jpg" alt="A celebration cake from Shradha Bakers" width="800" height="960">
+                    </div>
+                    <p class="eggless-badge">100%<br>Eggless</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Category ribbon -->
+        <div class="ribbon">
+            <ul class="container">
+                <li>Cheesecakes</li>
+                <li>Tarts</li>
+                <li>Donuts</li>
+                <li>Brownies</li>
+                <li>Custom Cakes</li>
+            </ul>
+        </div>
+
+        <!-- Bestsellers -->
+        <section class="section">
+            <div class="container">
+                <p class="eyebrow">Most loved</p>
+                <h2>Our bestsellers</h2>
+                <p class="section-intro">The bakes customers order again and again. Prices are from our Swiggy menu.</p>
+
+                <div class="card-grid">
+                    <article class="menu-card">
+                        <img src="images/chocolate-ganache-tart.jpg" alt="Rich Chocolate Ganache Tart" width="800" height="800">
+                        <div class="card-body">
+                            <span class="card-tag">Rated 4.7</span>
+                            <h3>Rich Chocolate Ganache Tart</h3>
+                            <p>Velvety chocolate ganache in a crisp tart shell.</p>
+                            <p class="price">₹125</p>
+                        </div>
+                    </article>
+                    <article class="menu-card">
+                        <img src="images/lemon-butter-tart.jpg" alt="Zesty Lemon Butter Tart" width="800" height="800">
+                        <div class="card-body">
+                            <span class="card-tag">Rated 4.8</span>
+                            <h3>Zesty Lemon Butter Tart</h3>
+                            <p>Buttery crust with a tangy, fresh lemon filling.</p>
+                            <p class="price">₹125</p>
+                        </div>
+                    </article>
+                    <article class="menu-card">
+                        <img src="images/rabdi-cheesecake.jpg" alt="Rabdi Fusion Cheesecake" width="800" height="800">
+                        <div class="card-body">
+                            <span class="card-tag">Indian special</span>
+                            <h3>Rabdi Fusion Cheesecake</h3>
+                            <p>Creamy cheesecake with the taste of rabdi.</p>
+                            <p class="price">₹259</p>
+                        </div>
+                    </article>
+                    <article class="menu-card">
+                        <img src="images/kitkat-donut.jpg" alt="Kitkat Crunch Donut" width="800" height="800">
+                        <div class="card-body">
+                            <span class="card-tag">Popular</span>
+                            <h3>Kitkat Crunch Donut</h3>
+                            <p>Rich chocolate layers with a KitKat crunch.</p>
+                            <p class="price">₹119</p>
+                        </div>
+                    </article>
+                </div>
+
+                <div class="center-row">
+                    <a href="menu.html" class="btn btn-outline">See the Full Menu</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Shop by category (round pictures) -->
+        <section class="section section-blush">
+            <div class="container">
+                <h2 class="center-text">Shop by <em>craving</em></h2>
+                <ul class="category-list">
+                    <li>
+                        <a href="menu.html">
+                            <img src="images/blueberry-cheesecake.jpg" alt="Cheesecakes" width="800" height="800">
+                            <span>Cheesecakes</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="menu.html">
+                            <img src="images/lemon-butter-tart.jpg" alt="Tarts" width="800" height="800">
+                            <span>Tarts</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="menu.html">
+                            <img src="images/oreo-donut.jpg" alt="Donuts" width="800" height="800">
+                            <span>Donuts</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="menu.html">
+                            <img src="images/kitkat-brownie.jpg" alt="Brownies" width="800" height="800">
+                            <span>Brownies</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="menu.html">
+                            <img src="images/birthday-cake.jpg" alt="Custom cakes" width="800" height="800">
+                            <span>Custom Cakes</span>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- Story teaser (picture left, text right) -->
+        <section class="section">
+            <div class="container split">
+                <div class="split-picture">
+                    <div class="arch-frame arch-small">
+                        <!-- Photo of Shradha Pati (from OdishaBytes). Confirm with her that she is happy for it to be used -->
+                        <img src="images/founder.jpg" alt="Shradha Pati, founder of Shradha Bakers, with two of her cakes" width="800" height="800">
+                    </div>
+                </div>
+                <div class="split-text">
+                    <p class="eyebrow">Our story</p>
+                    <h2>From a home kitchen to your celebrations</h2>
+                    <p>Shradha Bakers began in 2020, when Shradha Pati started baking at home during the lockdown. Every cake was eggless, and every order came through Instagram.</p>
+                    <p>Today we bake from our production unit in Kalinga Nagar, and our desserts are on Swiggy too. The recipes are still made the homemade way.</p>
+                    <a href="about.html" class="btn btn-outline">Read Our Story</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- How to order -->
+        <section class="section section-light">
+            <div class="container">
+                <h2 class="center-text">How to order a custom cake</h2>
+                <ol class="steps">
+                    <li>
+                        <span class="step-number">1</span>
+                        <h3>Pick your cake</h3>
+                        <p>Choose a flavour, size and design from our menu, or share your own idea.</p>
+                    </li>
+                    <li>
+                        <span class="step-number">2</span>
+                        <h3>Send an inquiry</h3>
+                        <p>Fill in our cake form or call us at least 48 hours before your date.</p>
+                    </li>
+                    <li>
+                        <span class="step-number">3</span>
+                        <h3>Celebrate</h3>
+                        <p>Pick up your cake from Kalinga Nagar or ask us about delivery.</p>
+                    </li>
+                </ol>
+
+                <!-- Quick facts -->
+                <ul class="stats">
+                    <li><strong>2020</strong><span>Baking since</span></li>
+                    <li><strong>100%</strong><span>Eggless bakes</span></li>
+                    <li><strong>4.8</strong><span>Swiggy rating</span></li>
+                    <li><strong>48 hrs</strong><span>Notice for custom cakes</span></li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- Call to action band -->
+        <section class="cta-band">
+            <div class="container">
+                <h2>Planning a celebration?</h2>
+                <p>Tell us the date, flavour and size you have in mind.</p>
+                <div class="button-row">
+                    <a href="contact.html" class="btn btn-honey">Order a Custom Cake</a>
+                    <a href="https://www.swiggy.com/city/bhubaneswar/shradha-bakers-khandagiri-rest1345065" class="btn btn-light">Order on Swiggy</a>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container footer-grid">
+            <div>
+                <img src="images/logo-cream.jpg" alt="Shradha Bakers logo" width="110" height="150" class="footer-logo">
+            </div>
+            <div>
+                <h3>Visit</h3>
+                <p>K3A, K8 Kalinga Nagar, Ghatikia, Bhubaneswar, Odisha 751029</p>
+                <a href="https://maps.app.goo.gl/fFz3PSApytCCqJiE6">Open in Google Maps</a>
+            </div>
+            <div>
+                <h3>Hours</h3>
+                <p>Monday to Sunday<br>11am to 9pm</p>
+                <p>Custom cakes: 48 hours notice</p>
+            </div>
+            <div>
+                <h3>Contact</h3>
+                <ul class="footer-links">
+                    <li><a href="tel:+916370351362">+91 63703 51362</a></li>
+                    <li><a href="https://wa.me/916370351362">WhatsApp</a></li>
+                    <li><a href="https://www.instagram.com/shradha_bakers/">Instagram</a></li>
+                    <li><a href="https://www.swiggy.com/city/bhubaneswar/shradha-bakers-khandagiri-rest1345065">Swiggy</a></li>
+                </ul>
+            </div>
+        </div>
+        <p class="footer-note">© 2026 Shradha Bakers. FSSAI Licence No. 22022033002212.</p>
+    </footer>
+
+    <!-- Sticky call to action, shown on phones only -->
+    <div class="mobile-cta">
+        <a href="tel:+916370351362" class="btn btn-outline">Call Us</a>
+        <a href="contact.html" class="btn">Order a Cake</a>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
