@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Menu | Shradha Bakers</title>
+    <!-- Google Fonts: Fraunces for headings, Poppins for body text -->
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,600;0,700;1,600&family=Poppins:wght@400;500;600&display=swap">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Announcement bar: the text changes every few seconds (script.js) -->
+    <div class="announce-bar">
+        <p id="announce-text">100% eggless, always</p>
+    </div>
+
+    <!-- Sticky navbar -->
+    <header class="navbar">
+        <div class="nav-inner">
+            <a href="index.html" class="brand">
+                <img src="images/wordmark.jpg" alt="Shradha Bakers home" width="170" height="45">
+            </a>
+            <button type="button" class="menu-toggle" id="menu-toggle">Menu</button>
+            <nav class="main-nav" id="main-nav">
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="menu.html" class="active">Menu</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+                <a href="contact.html" class="btn btn-small">Order a Cake</a>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+
+        <!-- Page header -->
+        <section class="page-header">
+            <div class="container">
+                <p class="eyebrow">Our menu</p>
+                <h1>Every bake is 100% eggless</h1>
+                <p class="section-intro">Ready desserts are on Swiggy. Custom cakes are made to order with 48 hours notice. Prices are from our Swiggy menu, December 2026.</p>
+            </div>
+        </section>
+
+        <section class="section" id="menu-grid">
+            <div class="container">
+
+                <!-- Filter buttons: script.js shows only the cards of the chosen category -->
+                <div class="filter-row">
+                    <button type="button" class="filter-btn active" value="all">All</button>
+                    <button type="button" class="filter-btn" value="cheesecake">Cheesecakes</button>
+                    <button type="button" class="filter-btn" value="tart">Tarts</button>
+                    <button type="button" class="filter-btn" value="donut">Donuts</button>
+                    <button type="button" class="filter-btn" value="brownie">Brownies</button>
+                    <button type="button" class="filter-btn" value="custom">Custom Cakes</button>
+                </div>
+
+                <!-- Each card has a category class that the filter uses -->
+                <div class="card-grid">
+
+                    <article class="menu-card cheesecake">
+                        <img src="images/rabdi-cheesecake.jpg" alt="Rabdi Fusion Cheesecake" width="800" height="800">
+                        <div class="card-body">
+                            <span class="card-tag">Cheesecake</span>
+                            <h3>Rabdi Fusion Cheesecake</h3>
+                            <p>Indian rabdi sweetness meets a creamy cheesecake.</p>
+                            <p class="price">₹259</p>
+                        </div>
+                    </article>
+
+                    <article class="menu-card cheesecake">
+                        <img src="images/blueberry-cheesecake.jpg" alt="Blueberry Velvet Cheesecake" width="800" height="800">
+                        <div class="card-body">
+                            <span class="card-tag">Cheesecake</span>
+                            <h3>Blueberry Velvet Cheesecake</h3>
+                            <p>Creamy cheesecake with fruity blueberry in every bite.</p>
+                            <p class="price">₹249</p>
+                        </div>
+                    </article>
+
+                    <article class="menu-card cheesecake">
+                        <img src="images/strawberry-cheesecake.jpg" alt="Strawberry Cream Cheesecake" width="800" height="800">
+                        <div class="card-body">
+                            <span class="card-tag">Cheesecake</span>
+                            <h3>Strawberry Cream Cheesecake</h3>
+                            <p>Velvety cream with ripe strawberries.</p>
+                            <p class="price">₹249</p>
+                        </div>
+                    </article>
+
+                    <article class="menu-card cheesecake">
+                        <img src="images/belgian-chocolate-cheesecake.jpg" alt="Belgian Chocolate Cheesecake Bliss" width="800" height="800">
+                        <div class="card-body">
+                            <span class="card-tag">Signature</span>
+                            <h3>Belgian Chocolate Cheesecake Bliss</h3>
+                            <p>Rich chocolate and smooth cheesecake together.</p>
+                            <p class="price">₹249</p>
+                        </div>
+                    </article>
+
+                    <article class="menu-card tart">
+                        <img src="images/chocolate-ganache-tart.jpg" alt="Rich Chocolate Ganache Tart" width="800" height="800">
+                        <div class="card-body">
+                            <span class="card-tag">Bestseller</span>
+                            <h3>Rich Chocolate Ganache Tart</h3>
+                            <p>Velvety chocolate ganache in a crisp tart shell.</p>
+                            <p class="price">₹125</p>
+                        </div>
+                    </article>
+
+                    <article class="menu-card tart">
+                        <img src="images/lemon-butter-tart.jpg" alt="Zesty Lemon Butter Tart" width="800" height="800">
+                        <div class="card-body">
+                            <span class="card-tag">Bestseller</span>
+                            <h3>Zesty Lemon Butter Tart</h3>
+                            <p>Buttery crust with a tangy, fresh lemon filling.</p>
+                            <p class="price">₹125</p>
+                        </div>
+                    </article>
+
+                    <article class="menu-card donut">
+                        <img src="images/oreo-donut.jpg" alt="Oreo Chocolate Glaze Donut" width="800" height="800">
+                        <div class="card-body">
+                            <span class="card-tag">Donut</span>
+                            <h3>Oreo Chocolate Glaze Donut</h3>
+                            <p>Chocolate glaze with a crumbly Oreo topping.</p>
+                            <p class="price">₹119</p>
+                        </div>
+                    </article>
+
+                    <article class="menu-card donut">
+                        <img src="images/kitkat-donut.jpg" alt="Kitkat Crunch Donut" width="800" height="800">
+                        <div class="card-body">
+                            <span class="card-tag">Donut</span>
+                            <h3>Kitkat Crunch Donut</h3>
+                            <p>Rich chocolate layers with a KitKat crunch.</p>
+                            <p class="price">₹119</p>
+                        </div>
+                    </article>
+
+                    <article class="menu-card brownie">
+                        <img src="images/kitkat-brownie.jpg" alt="Kitkat Loaded Chocolate Brownie" width="800" height="800">
+                        <div class="card-body">
+                            <span class="card-tag">Brownie</span>
+                            <h3>Kitkat Loaded Chocolate Brownie</h3>
+                            <p>Fudgy brownie layered with chocolate and crunch.</p>
+                            <p class="price">₹129</p>
+                        </div>
+                    </article>
+
+                    <article class="menu-card custom">
+                        <img src="images/birthday-cake.jpg" alt="Custom birthday cake" width="800" height="800">
+                        <div class="card-body">
+                            <span class="card-tag">Made to order</span>
+                            <h3>Birthday Cakes</h3>
+                            <p>Your flavour, size and message, baked for the day.</p>
+                            <p class="price">From ₹450</p>
+                        </div>
+                    </article>
+
+                    <article class="menu-card custom">
+                        <img src="images/theme-cake.jpg" alt="Theme cake" width="800" height="800">
+                        <div class="card-body">
+                            <span class="card-tag">Made to order</span>
+                            <h3>Theme Cakes</h3>
+                            <p>Jungle, elephant, doctor and more, designed with you.</p>
+                            <p class="price">From ₹1,199</p>
+                        </div>
+                    </article>
+
+                    <article class="menu-card custom">
+                        <img src="images/creamless-cake.jpg" alt="Cream less cake" width="800" height="800">
+                        <div class="card-body">
+                            <span class="card-tag">Made to order</span>
+                            <h3>Cream Less Cakes</h3>
+                            <p>Lighter cakes for people who skip the cream.</p>
+                            <p class="price">From ₹399</p>
+                        </div>
+                    </article>
+
+
+                </div>
+            </div>
+        </section>
+
+        <!-- Whole cake price table (tabular data only) -->
+        <section class="section section-light">
+            <div class="container split">
+                <div class="split-text">
+                    <h2>Whole cake prices</h2>
+                    <p class="section-intro">Prices for our regular flavours. Theme and tiered cakes are priced by design, so send us your idea for a quote.</p>
+                    <a href="contact.html" class="btn">Ask for a Quote</a>
+                </div>
+                <table class="price-table">
+                    <thead>
+                        <tr>
+                            <th>Flavour</th>
+                            <th>500 g</th>
+                            <th>1 kg</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Chocolate</td>
+                            <td>₹550</td>
+                            <td>₹999</td>
+                        </tr>
+                        <tr>
+                            <td>Butterscotch</td>
+                            <td>₹500</td>
+                            <td>₹899</td>
+                        </tr>
+                        <tr>
+                            <td>Vanilla</td>
+                            <td>₹450</td>
+                            <td>₹799</td>
+                        </tr>
+                    </tbody>
+                    <tfoot>
+                        <tr>
+                            <td colspan="3">Theme and tiered cakes: price on request</td>
+                        </tr>
+                    </tfoot>
+                </table>
+            </div>
+        </section>
+
+        <!-- Call to action band -->
+        <section class="cta-band">
+            <div class="container">
+                <h2>Found something you love?</h2>
+                <p>Order ready desserts on Swiggy, or ask us for a custom cake.</p>
+                <div class="button-row">
+                    <a href="https://www.swiggy.com/city/bhubaneswar/shradha-bakers-khandagiri-rest1345065" class="btn btn-honey">Order on Swiggy</a>
+                    <a href="contact.html" class="btn btn-light">Order a Custom Cake</a>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container footer-grid">
+            <div>
+                <img src="images/logo-cream.jpg" alt="Shradha Bakers logo" width="110" height="150" class="footer-logo">
+            </div>
+            <div>
+                <h3>Visit</h3>
+                <p>K3A, K8 Kalinga Nagar, Ghatikia, Bhubaneswar, Odisha 751029</p>
+                <a href="https://maps.app.goo.gl/fFz3PSApytCCqJiE6">Open in Google Maps</a>
+            </div>
+            <div>
+                <h3>Hours</h3>
+                <p>Monday to Sunday<br>11am to 9pm</p>
+                <p>Custom cakes: 48 hours notice</p>
+            </div>
+            <div>
+                <h3>Contact</h3>
+                <ul class="footer-links">
+                    <li><a href="tel:+916370351362">+91 63703 51362</a></li>
+                    <li><a href="https://wa.me/916370351362">WhatsApp</a></li>
+                    <li><a href="https://www.instagram.com/shradha_bakers/">Instagram</a></li>
+                    <li><a href="https://www.swiggy.com/city/bhubaneswar/shradha-bakers-khandagiri-rest1345065">Swiggy</a></li>
+                </ul>
+            </div>
+        </div>
+        <p class="footer-note">© 2026 Shradha Bakers. FSSAI Licence No. 22022033002212.</p>
+    </footer>
+
+    <!-- Sticky call to action, shown on phones only -->
+    <div class="mobile-cta">
+        <a href="tel:+916370351362" class="btn btn-outline">Call Us</a>
+        <a href="contact.html" class="btn">Order a Cake</a>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
