@@ -1,0 +1,197 @@
+/*
+    Shradha Bakers: cake inquiry form handler (Google Apps Script)
+
+    This code does NOT go on GitHub Pages. It goes inside a Google Sheet
+    (Extensions > Apps Script). See README.txt for the setup steps.
+
+    What it does when someone sends the form on contact.html:
+    1. Saves the inquiry as a new row in the "Inquiries" tab of the Google Sheet
+    2. Sends an email alert to the Google account that owns this script
+    3. Shows the customer a thank you page with a button back to the website
+*/
+
+
+// Change this to your live GitHub Pages link
+const WEBSITE_LINK = "https://yourusername.github.io/shradha-bakers/";
+
+const SHEET_NAME = "Inquiries";
+const HEADERS = [
+    "Received on",
+    "Name",
+    "Phone",
+    "Email",
+    "Occasion",
+    "Flavour",
+    "Weight (kg)",
+    "Date needed",
+    "Pickup or delivery",
+    "Design idea or message",
+    "Agreed to 48 hours notice"
+];
+
+
+// Runs when the website form is submitted (method="post")
+function doPost(e) {
+    const p = e.parameter;
+
+    const row = [
+        new Date(),
+        p.name || "",
+        "'" + (p.phone || ""),   // the ' keeps the phone number as text in the sheet
+        p.email || "",
+        p.occasion || "",
+        p.flavour || "",
+        p.weight || "",
+        "'" + (p.date || ""),    // keeps the date exactly as the customer typed it
+        p.delivery || "",
+        p.message || "",
+        p.notice || ""
+    ];
+
+    getSheet().appendRow(row);
+    sendAlert(p);
+
+    return thankYouPage(p.name);
+}
+
+
+// Runs if someone opens the web app link directly: just show the thank you page
+function doGet() {
+    return thankYouPage("");
+}
+
+
+// Finds the "Inquiries" tab, or creates it with a header row the first time
+function getSheet() {
+    const book = SpreadsheetApp.getActiveSpreadsheet();
+    let sheet = book.getSheetByName(SHEET_NAME);
+
+    if (sheet === null) {
+        sheet = book.insertSheet(SHEET_NAME);
+        sheet.appendRow(HEADERS);
+        sheet.setFrozenRows(1);
+        sheet.getRange(1, 1, 1, HEADERS.length).setFontWeight("bold");
+    }
+
+    return sheet;
+}
+
+
+// Emails the owner of this script about the new inquiry.
+// If the email fails for any reason, the inquiry is still saved.
+function sendAlert(p) {
+    try {
+        const owner = Session.getEffectiveUser().getEmail();
+        const lines = [
+            "You have a new cake inquiry from the Shradha Bakers website.",
+            "",
+            "Name: " + (p.name || ""),
+            "Phone: " + (p.phone || ""),
+            "Email: " + (p.email || ""),
+            "Occasion: " + (p.occasion || ""),
+            "Flavour: " + (p.flavour || ""),
+            "Weight (kg): " + (p.weight || ""),
+            "Date needed: " + (p.date || ""),
+            "Pickup or delivery: " + (p.delivery || ""),
+            "Design idea or message: " + (p.message || ""),
+            "",
+            "All inquiries are saved in the Inquiries tab of your Google Sheet."
+        ];
+        MailApp.sendEmail(owner, "New cake inquiry from " + (p.name || "the website"), lines.join("\n"));
+    } catch (err) {
+        console.log("Email alert failed: " + err);
+    }
+}
+
+
+// Makes customer text safe to show inside the thank you page
+function clean(text) {
+    return String(text || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+}
+
+
+// The page the customer sees after sending the form
+function thankYouPage(name) {
+    let greeting = "Thank you for contacting us!";
+    if (name) {
+        greeting = "Thank you, " + clean(name) + "!";
+    }
+
+    const html = `
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600&family=Poppins:wght@400;600&display=swap">
+        <style>
+            body {
+                margin: 0;
+                background-color: #FCEBEC;
+                font-family: "Poppins", Arial, sans-serif;
+                color: #1F2E2C;
+                padding: 0 16px;
+            }
+            .box {
+                max-width: 520px;
+                margin: 48px auto;
+                padding: 40px 28px;
+                background-color: #FFF8F2;
+                border: 2px solid #094240;
+                border-radius: 200px 200px 24px 24px;
+                text-align: center;
+            }
+            .tick {
+                width: 64px;
+                height: 64px;
+                margin: 24px auto 16px;
+                border-radius: 50%;
+                background-color: #E9A84C;
+                color: #06302E;
+                font-size: 32px;
+                line-height: 64px;
+                font-weight: 600;
+            }
+            h1 {
+                font-family: "Fraunces", Georgia, serif;
+                color: #094240;
+                font-size: 32px;
+                line-height: 1.2;
+                margin: 0 0 12px;
+            }
+            p {
+                font-size: 16px;
+                line-height: 1.6;
+                margin: 0 0 12px;
+            }
+            .note {
+                color: #5B6B68;
+                font-size: 14px;
+            }
+            .phone {
+                white-space: nowrap;
+            }
+            .btn {
+                display: inline-block;
+                margin-top: 16px;
+                background-color: #094240;
+                color: #FFF8F2;
+                padding: 14px 28px;
+                border-radius: 50px;
+                text-decoration: none;
+                font-weight: 600;
+            }
+        </style>
+        <div class="box">
+            <div class="tick">&#10003;</div>
+            <h1>${greeting}</h1>
+            <p>We have received your cake inquiry.</p>
+            <p>Our team will get in touch with you soon to confirm the design, price and pickup time.</p>
+            <p class="note">For anything urgent, call us at <span class="phone">+91 63703 51362</span>.</p>
+            <a class="btn" href="${WEBSITE_LINK}" target="_top">Back to Shradha Bakers</a>
+        </div>
+    `;
+
+    return HtmlService.createHtmlOutput(html)
+        .setTitle("Thank you | Shradha Bakers")
+        .addMetaTag("viewport", "width=device-width, initial-scale=1");
+}
